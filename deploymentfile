@@ -1,1 +1,26 @@
 
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: facebook-deploy
+  labels:
+    app: facebook
+    env: test
+
+spec:
+  selector:
+    matchLabels:
+     app: facebook
+
+  replicas: 2
+  template:
+   metadata:
+     name: facebook-pod
+     labels: 
+       app: facebook
+       version: audiocall
+ 
+   spec:
+     containers:
+      - name: facebook-cont
+        image: tomcat
